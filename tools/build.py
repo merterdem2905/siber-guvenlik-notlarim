@@ -3,7 +3,11 @@
 Çalıştır:  python3 tools/build.py
 """
 import os, html
-from PIL import Image
+import json
+try:
+    from PIL import Image
+except ImportError:  # Pillow yoksa (örn. Vercel derlemesi) assets/img/dims.json kullanılır
+    Image = None
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 IMG = os.path.join(ROOT, "assets", "img")
@@ -99,7 +103,10 @@ SPRITE = '<svg xmlns="http://www.w3.org/2000/svg">' + "".join(
 _dim = {}
 def dims(slug):
     if slug not in _dim:
-        with Image.open(os.path.join(IMG, slug + ".webp")) as im: _dim[slug] = im.size
+        if Image:
+            with Image.open(os.path.join(IMG, slug + ".webp")) as im: _dim[slug] = im.size
+        else:
+            _dim[slug] = tuple(json.load(open(os.path.join(IMG, "dims.json")))[slug])
     return _dim[slug]
 
 def img(slug, alt, sizes="100vw", lazy=True, cls="", full=False):
