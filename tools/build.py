@@ -12,8 +12,9 @@ IMG = os.path.join(ROOT, "assets", "img")
 BRAND = "Kukuletta"
 INSTAGRAM = "https://www.instagram.com/kukulettaorganizasyon/"
 GOOGLE_BIZ = "https://share.google/XJ1UhETInWEJms0oa"   # müşterinin verdiği Google işletme bağlantısı
-WA_NUMBER = ""          # örn. "905xxxxxxxxx" — doğrulanmadığı için boş; boşsa WhatsApp numara seçtirir
-PHONE = ""              # doğrulanınca eklenecek
+WA_NUMBER = "905334111665"   # kullanıcı tarafından verildi
+PHONE = "+905334111665"   # kullanıcı tarafından verildi
+PHONE_TXT = "+90 533 411 16 65"
 NOINDEX = True          # demo: arama motorlarına kapalı. Canlıya alırken False yapın.
 WA_TEXT = "Merhaba, Kukuletta Organizasyon hakkında bilgi ve teklif almak istiyorum."
 WA = f"https://wa.me/{WA_NUMBER}?text=" + WA_TEXT.replace(" ", "%20").replace(",", "%2C")
@@ -128,7 +129,7 @@ def header(cur, over=False):
 def footer():
     sv = "".join(f'<li><a href="hizmet-{s["slug"]}.html">{s["short"]}</a></li>' for s in SERVICES[:5])
     nav = "".join(f'<li><a href="{h}">{t}</a></li>' for h,t in NAV)
-    phone = f'<li><a href="tel:{PHONE}">{PHONE}</a></li>' if PHONE else ''
+    phone = f'<li><a href="tel:{PHONE}">{PHONE_TXT}</a></li>' if PHONE else ''
     return f'''<footer class="ftr">
   <div class="wrap">
     <div class="ftr__grid">
@@ -382,7 +383,7 @@ def gallery():
 # İLETİŞİM
 # ==========================================================================
 def contact():
-    phone_box = (f'<a class="cbox" href="tel:{PHONE}">{ico("phone")}<div><small>Telefon</small><span>{PHONE}</span></div></a>' if PHONE else
+    phone_box = (f'<a class="cbox" href="tel:{PHONE}">{ico("phone")}<div><small>Telefon</small><span>{PHONE_TXT}</span></div></a>' if PHONE else
                  f'<div class="cbox">{ico("phone")}<div><small>Telefon</small><span>Numara eklenecek</span><br><em>Google işletme kaydından doğrulanınca yayınlanır</em></div></div>')
     opts = "".join(f'<option>{s["short"]}</option>' for s in SERVICES) + "<option>Diğer</option>"
     body = f'''
