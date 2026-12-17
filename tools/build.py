@@ -91,9 +91,9 @@ ICONS = {
  "lock":'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
 }
 def ico(n, cls="ico"):
-    return f'<svg class="{cls}" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-{n}"/></svg>'
-SPRITE = '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>' + "".join(
-    f'<symbol id="i-{k}" viewBox="0 0 24 24">{v}</symbol>' for k,v in ICONS.items()) + '</defs></svg>'
+    return f'<svg class="{cls}" aria-hidden="true" viewBox="0 0 24 24"><use href="assets/sprite.svg#i-{n}"/></svg>'
+SPRITE = '<svg xmlns="http://www.w3.org/2000/svg">' + "".join(
+    f'<symbol id="i-{k}" viewBox="0 0 24 24">{v}</symbol>' for k,v in ICONS.items()) + '</svg>'
 
 # ---- görsel yardımcıları ---------------------------------------------------
 _dim = {}
@@ -155,7 +155,7 @@ def footer():
 
 def page(fn, title, desc, body, cur=None, over=False, extra_head="", extra_end="", preload=None):
     robots = '<meta name="robots" content="noindex, nofollow">\n' if NOINDEX else ""
-    pre = f'<link rel="preload" as="image" href="assets/img/{preload}-800.webp" imagesrcset="assets/img/{preload}-800.webp 800w, assets/img/{preload}.webp 2000w" imagesizes="100vw" fetchpriority="high">\n' if preload else ""
+    pre = f'<link rel="preload" as="image" href="assets/img/{preload}.webp" fetchpriority="high">\n' if preload else ""
     t = html.escape(title)
     ld = '{"@context":"https://schema.org","@type":"Organization","name":"Kukuletta Organizasyon","sameAs":["%s"]}' % INSTAGRAM
     doc = f'''<!DOCTYPE html>
@@ -176,7 +176,6 @@ def page(fn, title, desc, body, cur=None, over=False, extra_head="", extra_end="
 {extra_head}</head>
 <body>
 <a class="skip" href="#main">İçeriğe geç</a>
-{SPRITE}
 {header(cur or fn, over)}
 <main id="main">
 {body}
@@ -418,5 +417,6 @@ def contact():
 if __name__ == "__main__":
     home(); about(); services(); gallery(); contact()
     for s in SERVICES: detail(s)
+    with open(os.path.join(ROOT, "assets", "sprite.svg"), "w") as f: f.write(SPRITE)
     with open(os.path.join(ROOT, "assets", "favicon.svg"), "w") as f:
         f.write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#fbf7f2"/><text x="32" y="45" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="40" fill="#b8935a">K</text></svg>')
